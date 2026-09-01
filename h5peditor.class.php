@@ -384,7 +384,7 @@ class H5peditor {
     $libraryData->version = (object) array('major' => $library['majorVersion'], 'minor' => $library['minorVersion']);
     $libraryData->title = $library['title'];
 
-    $libraryData->upgradesScript = $this->h5p->fs->getUpgradeScript($libraryName, $library['majorVersion'], $library['minorVersion']);
+    $libraryData->upgradesScript = $this->h5p->fs->getUpgradeScript($library);
     if ($libraryData->upgradesScript !== NULL) {
       // If valid add URL prefix
       $libraryData->upgradesScript = $this->h5p->url . $prefix . $libraryData->upgradesScript;
@@ -630,7 +630,7 @@ class H5peditor {
           'majorVersion' => $local_lib->major_version,
           'minorVersion' => $local_lib->minor_version,
           'patchVersion' => $local_lib->patch_version,
-          'patchVersionInFolderName' => $local_lib->patch_version_in_folder_name
+          'patchVersionInFolderName' => $local_lib->patch_version_in_folder_name ?? null
         ]);
         $icon_path = $this->h5p->h5pF->getLibraryFileUrl($library_folder, 'icon.svg');
       }
